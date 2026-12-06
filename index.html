@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Hemmelig Julegave</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 50% 0%,#234935 0%,#0b1911 100%);color:#f8f5f0;min-height:100vh;padding:18px;overflow-x:hidden}
+#snow{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.w{max-width:500px;margin:auto;position:relative;z-index:1}
+.c{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));backdrop-filter:blur(10px);border:1px solid rgba(230,194,122,.4);border-radius:20px;padding:22px;margin-bottom:20px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+h1{font-size:28px;background:linear-gradient(90deg,#f3d99b,#d4a349,#f3d99b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center;margin:0 0 8px}
+h2{color:#e6c27a;text-align:center;margin:0 0 8px;font-size:21px}
+p{text-align:center;color:#dce6e0;line-height:1.5;margin:6px 0 14px}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #e6c27a;background:rgba(10,24,16,.8);color:#fff;font-size:18px;text-align:center;margin-bottom:12px;letter-spacing:3px}
+button{background:linear-gradient(135deg,#c93b32,#96221b);color:#fff;border:1px solid rgba(255,255,255,.2);padding:15px;border-radius:12px;width:100%;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 4px 15px rgba(184,51,42,.4);transition:transform .1s}
+button:active{transform:scale(.98)}
+.cd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.cdb{background:rgba(0,0,0,.35);border:1px solid rgba(230,194,122,.25);border-radius:12px;padding:10px 4px;text-align:center}
+.cdb b{display:block;font-size:22px;color:#e6c27a}
+.cdb span{font-size:11px;text-transform:uppercase;color:#a8bfb2}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.m{aspect-ratio:1;background:linear-gradient(135deg,#b8332a,#851d17);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;border:2px solid #e6c27a;box-shadow:0 4px 10px rgba(0,0,0,.3);user-select:none}
+.m .bk{display:none}
+.m.f{background:#1b3828;border-color:#4cd97b}
+.m.f .bk{display:block}
+.m.f .fr{display:none}
+.wheel-wrap{position:relative;width:240px;height:240px;margin:14px auto}
+.ptr{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:24px;z-index:3;filter:drop-shadow(0 2px 4px #000)}
+#whl{width:100%;height:100%;border-radius:50%;border:4px solid #e6c27a;transition:transform 4s cubic-bezier(.17,.67,.12,.99);box-shadow:0 0 20px rgba(230,194,122,.3)}
+.scratch-box{position:relative;width:100%;height:110px;border-radius:14px;overflow:hidden;border:2px solid #e6c27a;background:#13291d;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px}
+#sc{position:absolute;top:0;left:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+.qb{background:rgba(230,194,122,.12);border:1px solid rgba(230,194,122,.5);margin-top:8px;text-align:left;padding:13px;font-weight:normal;box-shadow:none}
+.qb.ok{background:#24693c;border-color:#4cd97b;font-weight:bold}
+.qb.no{background:#7d211b}
+.ev{background:linear-gradient(135deg,#234532,#183022);border:1px dashed #e6c27a;padding:16px;border-radius:14px;margin-top:12px;cursor:pointer;text-align:center}
+.eb{display:none;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);font-style:italic;color:#fff}
+.love-box{background:rgba(0,0,0,.3);border-radius:12px;padding:16px;min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;font-style:italic;color:#f3d99b;margin-bottom:12px;border:1px solid rgba(230,194,122,.2)}
+#ap{display:none}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="w">
+  <div id="lk" class="c" style="margin-top:14vh">
+    <h1>🎄 Glædelig Jul</h1>
+    <p>Indtast din hemmelige kode for at pakke gaven ud</p>
+    <input type="password" id="pi" inputmode="numeric" placeholder="••••••">
+    <button onclick="ul()">Lås gaven op 🎁</button>
+    <p id="er" style="color:#ff7b72;display:none;margin-top:10px">Forkert kode – prøv igen ❤️</p>
+  </div>
+  <div id="ap">
+    <div class="c">
+      <h1>Glædelig jul ❤️</h1>
+      <p>Jeg har lavet en lille side kun til os to. Lås op og gå på opdagelse!</p>
+      <p style="font-size:13px;color:#e6c27a;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px">Nedtælling til vores næste eventyr</p>
+      <div class="cd">
+        <div class="cdb"><b id="d1">0</b><span>Dage</span></div>
+        <div class="cdb"><b id="d2">0</b><span>Timer</span></div>
+        <div class="cdb"><b id="d3">0</b><span>Min</span></div>
+      </div>
+    </div>
+    <div class="c">
+      <h2>🎡 Kæreste-lykkehjulet</h2>
+      <p style="font-size:14px">Drej hjulet og se hvilken forkælelse du vinder!</p>
+      <div class="wheel-wrap"><div class="ptr">🔻</div><canvas id="whl" width="240" height="240"></canvas></div>
+      <button onclick="spin()">Drej hjulet ✨</button>
+      <p id="wres" style="color:#4cd97b;font-weight:bold;margin-top:12px;min-height:22px"></p>
+    </div>
+    <div class="c">
+      <h2>🪙 Hemmeligt Skrabelod</h2>
+      <p style="font-size:14px">Skrab guldfeltet med fingeren for at afsløre din præmie!</p>
+      <div class="scratch-box">
+        <div style="color:#e6c27a;font-weight:bold;font-size:17px">🎉 TILLYKKE!<br><span style="color:#fff;font-size:14px;font-weight:normal">Du har vundet 15 min hovedbunds- og ansigtsmassage ❤️</span></div>
+        <canvas id="sc"></canvas>
+      </div>
+    </div>
+    <div class="c">
+      <h2>🃏 Jule-vendespil</h2>
+      <p style="font-size:14px">Find alle de 6 matchende par!</p>
+      <div class="g" id="mg"></div>
+    </div>
+    <div class="c">
+      <h2>❓ Hvor godt kender du os?</h2>
+      <div id="qx"></div>
+    </div>
+    <div class="c">
+      <h2>💌 Derfor elsker jeg dig</h2>
+      <div class="love-box" id="lv">Tryk på knappen herunder for at se en grund ❤️</div>
+      <button onclick="nextLove()" style="background:linear-gradient(135deg,#2d7a47,#1e5430)">Vis en ny grund ✨</button>
+    </div>
+    <div class="c">
+      <h2>✉️ Hemmelige julekuverter</h2>
+      <p style="font-size:14px">Tryk på en kuvert for at åbne den</p>
+      <div id="ex"></div>
+    </div>
+  </div>
+</div>
+<script>
+const sn=document.getElementById('snow'),sctx=sn.getContext('2d');let sw,sh,flakes=[];
+function rsz(){sw=sn.width=innerWidth;sh=sn.height=innerHeight}rsz();onresize=rsz;
+for(let i=0;i<45;i++)flakes.push({x:Math.random()*sw,y:Math.random()*sh,r:Math.random()*2.5+1,s:Math.random()*1+.4});
+(function anim(){sctx.clearRect(0,0,sw,sh);sctx.fillStyle="rgba(255,255,255,.65)";sctx.beginPath();flakes.forEach(f=>{sctx.moveTo(f.x,f.y);sctx.arc(f.x,f.y,f.r,0,Math.PI*2);f.y+=f.s;if(f.y>sh){f.y=-5;f.x=Math.random()*sw}});sctx.fill();requestAnimationFrame(anim)})();
+function ul(){if(pi.value.trim()==="030623"){lk.style.display="none";ap.style.display="block";start()}else{er.style.display="block"}}
+let deg=0,prizes=["10 min massage 💆‍♂️","Valgfri middag 🍽️","Is-date 🍦","Filmaften 🎬","Morgenmad i sengen 🥐","Kram & kys ❤️"];
+function start(){
+  let tm=new Date("2026-12-31T00:00:00").getTime();
+  setInterval(()=>{let f=Math.max(0,tm-Date.now());d1.innerText=Math.floor(f/864e5);d2.innerText=Math.floor(f/36e5%24);d3.innerText=Math.floor(f/6e4%60)},1e3);
+  let wc=document.getElementById('whl'),ctx=wc.getContext('2d'),cols=["#b8332a","#1e4d33","#c99738","#8f241e","#276342","#a87b25"];
+  prizes.forEach((p,i)=>{let a=i*Math.PI/3;ctx.beginPath();ctx.moveTo(120,120);ctx.arc(120,120,118,a,a+Math.PI/3);ctx.fillStyle=cols[i];ctx.fill();ctx.save();ctx.translate(120,120);ctx.rotate(a+Math.PI/6);ctx.fillStyle="#fff";ctx.font="bold 11px sans-serif";ctx.fillText(p,36,4);ctx.restore()});
+  let sc=document.getElementById('sc'),x2=sc.getContext('2d');sc.width=sc.offsetWidth;sc.height=sc.offsetHeight;
+  let grd=x2.createLinearGradient(0,0,sc.width,sc.height);grd.addColorStop(0,"#e6c27a");grd.addColorStop(.5,"#b88c32");grd.addColorStop(1,"#e6c27a");
+  x2.fillStyle=grd;x2.fillRect(0,0,sc.width,sc.height);x2.fillStyle="#14261c";x2.font="bold 16px sans-serif";x2.textAlign="center";x2.fillText("✨ SKRAB HER MED FINGEREN ✨",sc.width/2,sc.height/2+6);
+  x2.globalCompositeOperation="destination-out";let dr=0;
+  const scratch=e=>{if(!dr)return;let r=sc.getBoundingClientRect(),t=e.touches?e.touches[0]:e;x2.beginPath();x2.arc(t.clientX-r.left,t.clientY-r.top,22,0,Math.PI*2);x2.fill()};
+  sc.onmousedown=sc.ontouchstart=()=>dr=1;sc.onmouseup=sc.ontouchend=()=>dr=0;sc.onmousemove=sc.ontouchmove=scratch;
+  let ic=["❤️","✈️","🍦","🛁","💆‍♂️","🎄"],fl=[];
+  [...ic,...ic].sort(()=>Math.random()-.5).forEach(s=>{let c=document.createElement("div");c.className="m";c.innerHTML='<span class="fr">🎁</span><span class="bk">'+s+'</span>';c.onclick=()=>{if(c.classList.contains("f")||fl.length==2)return;c.classList.add("f");fl.push({c,s});if(fl.length==2){if(fl[0].s==fl[1].s)fl=[];else setTimeout(()=>{fl.forEach(x=>x.c.classList.remove("f"));fl=[]},800)}};mg.appendChild(c)});
+  let qs=[{q:"Hvor mødte vi hinanden første gang?",a:"Hovedbanegården",o:["Hovedbanegården","Rødovrecenteret","Poke ball"]},{q:"Hvem er bedst til at give massage?",a:"Dig (selvfølgelig)",o:["Dig (selvfølgelig)","Mig","Sofie"]},{q:"Hvad er min y-dessert?",a:"Is",o:["Is","Kage","Pudding"]}];
+  qs.forEach((it,i)=>{let dv=document.createElement("div");dv.style.marginBottom="16px";dv.innerHTML='<p style="text-align:left;font-weight:bold;margin-bottom:6px">'+(i+1)+'. '+it.q+'</p>';[...it.o].sort(()=>Math.random()-.5).forEach(op=>{let bt=document.createElement("button");bt.className="qb";bt.innerText=op;bt.onclick=()=>bt.classList.add(op==it.a?"ok":"no");dv.appendChild(bt)});qx.appendChild(dv)});
+  let evs=[{t:"Åbn når du savner mig",b:"Husk at jeg elsker dig og kun er et opkald væk ❤️"},{t:"Et lille jule-gavekort",b:"Dette kort gælder til en valgfri kupon x2"},{t:"Mit bedste minde med dig",b:"Vores dejlige middags lure eller da vi grinede i badet på vores ferie."}];
+  evs.forEach(v=>{let dv=document.createElement("div");dv.className="ev";dv.innerHTML='<strong>✉️ '+v.t+'</strong><div class="eb">'+v.b+'</div>';dv.onclick=()=>{let bd=dv.querySelector(".eb");bd.style.display=bd.style.display=="block"?"none":"block"};ex.appendChild(dv)})
+}
+function spin(){let add=1440+Math.floor(Math.random()*360);deg+=add;whl.style.transform="rotate("+deg+"deg)";wres.innerText="Hjulet drejer...";setTimeout(()=>{let idx=Math.floor(((360-(deg%360)+270)%360)/60);wres.innerText="🎉 Du vandt: "+prizes[idx]+"!"},4050)}
+let loves=["Fordi du altid får mig til at grine, selv på en lang dag ❤️","Fordi dine kram føles som det tryggeste sted i verden","Fordi du giver verdens allerbedste massage 💆‍♂️","Fordi jeg elsker vores middagslure og små eventyr sammen","Fordi du bare er dig – og jeg er vild med alt ved dig ✨"],li=0;
+function nextLove(){lv.innerText=loves[li%loves.length];li++}
+</script>
+</body>
+</html>
